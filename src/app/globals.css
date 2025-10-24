@@ -1,26 +1,191 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* app/globals.css */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fbe8ea, #fdeef2);
+  color: #3a3a3a;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Glitter overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 6px 6px;
+  pointer-events: none;
+  z-index: 0;
+  animation: glitter 3s infinite alternate;
+}
+
+@keyframes glitter {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.4; }
+}
+
+/* Static tech illustrations */
+.background-illustrations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    url('https://cdn-icons-png.flaticon.com/512/3209/3209273.png'),
+    url('https://cdn-icons-png.flaticon.com/512/1006/1006363.png'),
+    url('https://cdn-icons-png.flaticon.com/512/6062/6062646.png'),
+    url('https://cdn-icons-png.flaticon.com/512/4140/4140048.png');
+  background-repeat: no-repeat;
+  background-size: 150px, 120px, 140px, 130px;
+  background-position: 5% 10%, 90% 20%, 10% 80%, 85% 85%;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 20px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.dots {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: #3a3a3a;
+  border-radius: 50%;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 10px;
+  width: 150px;
+}
+
+.dropdown a {
+  display: block;
+  text-decoration: none;
+  color: #3a3a3a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.dropdown a:hover {
+  background: #f5b6c0;
+}
+
+.menu:hover .dropdown {
+  display: block;
+}
+
+/* Hero section */
+.hero {
+  text-align: center;
+  margin-top: 50px;
+  z-index: 1;
+  position: relative;
+}
+
+.profile-circle {
+  width: 160px;
+  height: 160px;
+  background-color: #f5b6c0;
+  color: #533c42;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4em;
+  font-weight: bold;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h1 {
+  font-size: 3em;
+  color: #533c42;
+  margin-bottom: 0.3em;
+}
+
+h2 {
+  font-size: 2em;
+  color: #814c5a;
+  margin-bottom: 1.5em;
+}
+
+p {
+  max-width: 700px;
+  margin: 0 auto 1em;
+  line-height: 1.6;
+  font-size: 1.25em;
+}
+
+section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.skills, .projects, .contact {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  margin: 20px auto;
+  max-width: 800px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h3 {
+  color: #533c42;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.contact a {
+  text-decoration: none;
+  color: #533c42;
+  font-size: 1.1em;
+  display: block;
+  margin: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #533c42;
+  font-size: 0.9em;
 }
